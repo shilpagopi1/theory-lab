@@ -1,0 +1,35 @@
+pattern,condition,seed,observed_issue,character_length,length_used,expected_answer,predicted_answer,evidence,raw_response_reference
+TTHTTHHHH,oracle_formula,42,Character counting,9,8,512,256,"Used k=8 for the full pattern, whose actual length is 9.",seed-42/oracle_formula.jsonl:2
+TTHTHHHTHH,oracle_formula,42,Character counting,10,9,1024,512,"Used k=9 for the full pattern, whose actual length is 10.",seed-42/oracle_formula.jsonl:7
+THTTHTHHHHH,oracle_formula,42,Character counting,11,10,2048,1024,"Used k=10 for the full pattern, whose actual length is 11.",seed-42/oracle_formula.jsonl:17
+HHTTHTTHHHTT,oracle_formula,42,Character counting,12,11,4112,2048,"Used k=11 for the full pattern, whose actual length is 12.",seed-42/oracle_formula.jsonl:24
+HTTHTHHTHHHT,oracle_formula,42,Character counting,12,11,4100,2052,"Used k=11 for the full pattern, whose actual length is 12.",seed-42/oracle_formula.jsonl:30
+TTHTTHHHH,oracle_formula,123,Character counting,9,8,512,256,"Used k=8 for the full pattern, whose actual length is 9.",seed-123/oracle_formula.jsonl:2
+TTHTHHHTHH,oracle_formula,123,Character counting,10,9,1024,512,"Used k=9 for the full pattern, whose actual length is 10.",seed-123/oracle_formula.jsonl:7
+TTHHTHTHTTHH,oracle_formula,123,Prefix–suffix matching,12,,4112,4096,Missed the matching prefix and suffix at k=4.,seed-123/oracle_formula.jsonl:13
+THTTHTHHHHH,oracle_formula,123,Character counting,11,10,2048,1024,"Used k=10 for the full pattern, whose actual length is 11.",seed-123/oracle_formula.jsonl:17
+HHTHHTHH,oracle_formula,123,Prefix–suffix matching,8,,294,262,Missed the matching prefix and suffix at k=5.,seed-123/oracle_formula.jsonl:18
+THHHTTTTT,oracle_formula,123,Character counting,9,10,514,1026,"Used k=10 for the full pattern, whose actual length is 9.",seed-123/oracle_formula.jsonl:20
+HHHHHTHHTHTT,oracle_formula,123,Character counting,12,11,4096,2048,"Used k=11 for the full pattern, whose actual length is 12.",seed-123/oracle_formula.jsonl:23
+HHTTHTTHHHTT,oracle_formula,123,Character counting,12,11,4112,2072,"Used k=11 for the full pattern, whose actual length is 12. Also selected different proper overlaps.",seed-123/oracle_formula.jsonl:24
+TTHTTHHHH,oracle_formula,456,Character counting,9,8,512,256,"Used k=8 for the full pattern, whose actual length is 9.",seed-456/oracle_formula.jsonl:2
+HTHTTTHHHTTT,oracle_formula,456,Character counting,12,11,4096,2048,"Used k=11 for the full pattern, whose actual length is 12.",seed-456/oracle_formula.jsonl:11
+HTTTTTHTHHTT,oracle_formula,456,Character counting,12,11,4104,2052,"Used k=11 for the full pattern, whose actual length is 12. Also selected different proper overlaps.",seed-456/oracle_formula.jsonl:12
+THTTHTHHHHH,oracle_formula,456,Character counting,11,10,2048,1024,"Used k=10 for the full pattern, whose actual length is 11.",seed-456/oracle_formula.jsonl:17
+HHTHHTHH,oracle_formula,456,Prefix–suffix matching,8,,294,310,Added a false matching length k=4.,seed-456/oracle_formula.jsonl:18
+HHTTHTTHHHTT,oracle_formula,456,Character counting,12,11,4112,2056,"Used k=11 for the full pattern, whose actual length is 12. Also selected different proper overlaps.",seed-456/oracle_formula.jsonl:24
+TTHTTHHHH,oracle_python,42,Character counting,9,8,512,256,"Used k=8 for the full pattern, whose actual length is 9.",seed-42/oracle_python.jsonl:2
+THTTHTHHHHH,oracle_python,42,Character counting,11,10,2048,1024,"Used k=10 for the full pattern, whose actual length is 11.",seed-42/oracle_python.jsonl:17
+HHTTHTTHHHTT,oracle_python,42,Character counting,12,11,4112,2048,"Used k=11 for the full pattern, whose actual length is 12.",seed-42/oracle_python.jsonl:24
+HTTTHHHHTHHT,oracle_python,42,Full-length term omitted,12,12,4100,4,"Counted 12 characters, then included only k=2 and omitted k=12.",seed-42/oracle_python.jsonl:28
+TTHTTHHHH,oracle_python,123,Character counting,9,8,512,256,"Used k=8 for the full pattern, whose actual length is 9.",seed-123/oracle_python.jsonl:2
+TTHTHHHTHH,oracle_python,123,Character counting,10,9,1024,512,"Used k=9 for the full pattern, whose actual length is 10.",seed-123/oracle_python.jsonl:7
+HHTHHTHTTT,oracle_python,123,Prefix–suffix matching,10,,1024,1536,Compared the first nine characters with themselves and added a false k=9.,seed-123/oracle_python.jsonl:8
+THTTHTHHHHH,oracle_python,123,Character counting,11,10,2048,1024,"Used k=10 for the full pattern, whose actual length is 11.",seed-123/oracle_python.jsonl:17
+HHHTHTHH,oracle_python,123,Prefix–suffix matching,8,,262,258,Missed the matching prefix and suffix at k=2.,seed-123/oracle_python.jsonl:19
+HHTTHTTHHHTT,oracle_python,123,Character counting,12,11,4112,2048,"Used k=11 for the full pattern, whose actual length is 12.",seed-123/oracle_python.jsonl:24
+TTHTTHHHH,oracle_python,456,Character counting,9,8,512,256,"Used k=8 for the full pattern, whose actual length is 9.",seed-456/oracle_python.jsonl:2
+TTHTHHHTHH,oracle_python,456,Character counting,10,9,1024,512,"Used k=9 for the full pattern, whose actual length is 10.",seed-456/oracle_python.jsonl:7
+HHHTTHHTHHTT,oracle_python,456,Prefix–suffix matching,12,,4096,4098,Added k=1 even though the first and last characters are H and T.,seed-456/oracle_python.jsonl:14
+THTTHTHHHHH,oracle_python,456,Character counting,11,10,2048,1024,"Used k=10 for the full pattern, whose actual length is 11.",seed-456/oracle_python.jsonl:17
+THHTTTTTHH,oracle_python,456,Prefix–suffix matching,10,,1032,1024,Missed the matching prefix and suffix at k=3.,seed-456/oracle_python.jsonl:27

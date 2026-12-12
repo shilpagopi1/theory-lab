@@ -74,14 +74,39 @@ def analyze(directory, conditions=None, *, write=True):
 
 
 def run(config_path, stage, run_id, *, results_root="results/raw", conditions=None,
-        limit=None, verbose=False, backend_loader=load_backend):
+        limit=None, verbose=False, backend_loader=load_backend, seeds=None, figures=True):
     """Execute one stage. Repeat an evaluation command to resume it."""
-    if stage not in {"induction", "evaluation", "analysis"}:
+
+    if stage not in {"induction", "evaluation", "analysis", "failure-analysis", "seed-check"}:
         raise ValueError(f"Unknown stage: {stage}")
+
     config_path = Path(config_path).resolve()
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     directory = Path(results_root) / _component(config["experiment_id"]) / _component(run_id)
+    if "seeds" in config:
+        from .robustness import run_robustness
+
+        return run_robustness(
+            config_path, config, stage, directory, conditions=conditions, limit=limit,
+            seeds=seeds, backend_loader=backend_loader, figures=figures,
+            environment=lambda: {"package_versions": _versions(), "python_version": platform.python_version(),
+                                 "platform": platform.platform()},
+        )
+    if seeds is not None or stage == "seed-check":
+        raise ValueError("This experiment does not configure decoding seeds")
+    if stage == "failure-analysis":
+        from .robustness_analysis import write_failure_analysis
+
+        if not (directory / "resolved_config.json").is_file():
+            raise FileNotFoundError(directory / "resolved_config.json")
+        with directory_lock(directory, ".run.lock"):
+            selected = read_json(directory / "resolved_config.json")["conditions"]
+            sources = [(None, name, directory / f"{name}.jsonl",
+                        read_rows(directory / f"{name}.jsonl")) for name in selected]
+            return write_failure_analysis(directory, config["experiment_id"], sources)
+
     manifest = directory / "resolved_config.json"
+
     if stage == "analysis":
         if conditions or limit is not None:
             raise ValueError("Analysis uses the conditions and limit saved with the run")
@@ -98,7 +123,9 @@ def run(config_path, stage, run_id, *, results_root="results/raw", conditions=No
 
     for key in ("train_data", "test_data", "theory"):
         config[key] = str((config_path.parent / config[key]).resolve())
+
     train, test = load_datasets(config["train_data"], config["test_data"])
+
     theories = read_json(Path(config["theory"]))
     batches = config["evaluation"]["conditions"]
     selected = list(batches) if conditions is None else list(conditions)
@@ -196,18 +223,20 @@ def run(config_path, stage, run_id, *, results_root="results/raw", conditions=No
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("induction", "evaluation", "analysis"))
+    parser.add_argument("stage", choices=("induction", "evaluation", "analysis", "failure-analysis", "seed-check"))
     parser.add_argument("config", type=Path)
     parser.add_argument("--run-id")
     parser.add_argument("--results-root", default="results/raw")
     parser.add_argument("--condition", action="append", dest="conditions")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--seed", type=int, action="append", dest="seeds")
+    parser.add_argument("--no-figures", action="store_true")
     parser.add_argument("--verbose", action="store_true", help="Stream induction output")
     parser.add_argument("--historical", action="store_true", help="Read archived results")
     args = parser.parse_args()
 
     if args.historical:
-        if args.stage != "analysis" or args.run_id or args.conditions or args.limit is not None:
+        if args.stage != "analysis" or args.run_id or args.conditions or args.limit is not None or args.seeds:
             parser.error("--historical requires analysis without run selection")
         config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
         directory = Path("results/historical") / _component(config["experiment_id"])
@@ -215,14 +244,22 @@ def main():
         for row in records:
             print(row)
     else:
-        if not args.run_id:
+        if not args.run_id and args.stage != "seed-check":
             parser.error("--run-id is required")
-        result = run(args.config, args.stage, args.run_id, results_root=args.results_root,
-                     conditions=args.conditions, limit=args.limit, verbose=args.verbose)
-        experiment = yaml.safe_load(args.config.read_text(encoding="utf-8"))["experiment_id"]
-        directory = Path(args.results_root) / experiment / args.run_id
+        result = run(args.config, args.stage, args.run_id or "seed-check", results_root=args.results_root,
+                     conditions=args.conditions, limit=args.limit, verbose=args.verbose,
+                     seeds=args.seeds, figures=not args.no_figures)
+        if args.stage == "seed-check":
+            print(result)
+            return
+        config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+        directory = Path(args.results_root) / config["experiment_id"] / args.run_id
         if args.stage == "induction":
             print(f'{result["status"]} — {directory / "induction.json"}')
+        elif args.stage == "failure-analysis":
+            print(directory / "failure_analysis.csv")
+        elif "seeds" in config:
+            print(directory / "summary_aggregated.csv")
         else:
             print(directory / "summary.csv")
 

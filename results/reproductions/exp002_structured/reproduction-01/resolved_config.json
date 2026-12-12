@@ -1,0 +1,44 @@
+{
+  "experiment_id": "exp002_structured",
+  "train_data": "data/train.json",
+  "test_data": "data/test.json",
+  "theory": "theories/coin_waiting_time.json",
+  "solver_prompt": "json_v2",
+  "model": {
+    "identifier": "Qwen/Qwen3-4B-MLX-4bit",
+    "revision": null,
+    "context_window": 32768,
+    "enable_thinking": true,
+    "sampling": {
+      "temp": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0
+    }
+  },
+  "evaluation": {
+    "max_tokens": 8192,
+    "conditions": {
+      "baseline": 4,
+      "induced": 4,
+      "oracle_formula": 4,
+      "oracle_prose": 4,
+      "oracle_python": 4
+    }
+  },
+  "conditions": [
+    "baseline",
+    "induced",
+    "oracle_formula",
+    "oracle_prose",
+    "oracle_python"
+  ],
+  "limit": null,
+  "file_sha256": {
+    "data/train.json": "cbe611be418d64d1706fd0df474163f080e41e1c5da529645c4ae37d8e53d302",
+    "data/test.json": "92cef0d737fe75de0f284a42184407e3c357c00d921931cee6fee743660107af",
+    "theories/coin_waiting_time.json": "93d3729dd94060b43fffc25e67cf4c00f666703bb2e80643a1310167d4f4b6ff"
+  },
+  "prompt_sha256": "4b1fc3fa5d26635fc940cda7d616459963dbe639de62f5a4757db818555f8577",
+  "record_format": 1
+}

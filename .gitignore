@@ -225,3 +225,7 @@ __marimo__/
 # Generated experiment runs
 /results/raw/*
 !/results/raw/.gitkeep
+
+# Local notebook runs and regenerated combined summaries
+/notebooks/results/
+/results/reproduction_summary.csv

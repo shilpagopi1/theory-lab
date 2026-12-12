@@ -131,3 +131,19 @@ def test_evaluate_persists_and_resumes_batch_results(tmp_path):
     assert resumed_summary["num_examples"] == 2
     assert len(calls) == 1
     assert len((tmp_path / "baseline.jsonl").read_text().splitlines()) == 2
+
+
+def test_thinking_disabled_scores_direct_json():
+    class NoThinkingTokenizer(FakeTokenizer):
+        def apply_chat_template(self, conversation, **kwargs):
+            assert kwargs["enable_thinking"] is False
+            return self.encode(conversation[0]["content"])
+
+    results = batch_solve(
+        ["HH"], object(), NoThinkingTokenizer(), object(), enable_thinking=False,
+        batch_generate_fn=lambda *args, **kwargs: SimpleNamespace(texts=['{"answer": 6}']),
+    )
+    assert results[0]["answer"] == 6
+    assert results[0]["schema_valid"] is True
+    assert results[0]["thinking_completed"] is None
+    assert results[0]["thinking_tokens"] is None

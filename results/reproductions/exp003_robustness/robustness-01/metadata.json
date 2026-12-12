@@ -1,0 +1,32 @@
+{
+  "package_versions": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "huggingface-hub": "2.6.0",
+    "transformers": "5.26.0",
+    "tokenizers": "0.23.3",
+    "pydantic": "2.14.4",
+    "PyYAML": "6.0.4",
+    "tqdm": "4.70.1"
+  },
+  "python_version": "3.12.16",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "model_revision": "52a5ab34fa604bc8af6d3ce0cac0cab10b7eb495",
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "seed_schedule": "sha256_uint32_v1",
+  "sampling": {
+    "temp": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0
+  },
+  "latency_method": "Batch wall time divided by batch size estimates throughput.",
+  "budget_exhaustion": "Finish reason when exposed, otherwise a token-count proxy.",
+  "prompt_sha256": "e73ecca916591ce6f24899c5480790b93b9e8fcab70885be06d5ff236c473e54",
+  "prompt_token_ids_sha256": "eaf527c24398c014b74a176c16be69feee73533ecec670c322908ad901f6801d",
+  "few_shot_sha256": "051c4d7781d0b94bd4981d896419a94426180488fa68e6280627ddd76044463b"
+}

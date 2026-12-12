@@ -1,0 +1,18 @@
+{
+  "model_revision": "52a5ab34fa604bc8af6d3ce0cac0cab10b7eb495",
+  "package_versions": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "huggingface-hub": "2.6.0",
+    "transformers": "5.26.0",
+    "tokenizers": "0.23.3",
+    "pydantic": "2.14.4",
+    "PyYAML": "6.0.4",
+    "tqdm": "4.70.1"
+  },
+  "python_version": "3.12.16",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "generation_seed": null,
+  "latency_method": "Batch wall time divided by batch size estimates throughput.",
+  "condition_batch_sizes_differ": false
+}

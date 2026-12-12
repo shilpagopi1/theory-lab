@@ -66,6 +66,19 @@ def build_structured_solver_prompt(pattern, theory=None):
         if theory else ""
     )
 
+    return _structured_prompt(pattern, context)
+
+
+def build_few_shot_prompt(pattern, observations):
+    examples = "\n".join(
+        f'Pattern: {row["pattern"]}\nExpected number of tosses: {row["answer"]}'
+        for row in observations
+    )
+    context = f"Reference examples (answers only):\n{examples}\n\n"
+    return _structured_prompt(pattern, context)
+
+
+def _structured_prompt(pattern, context):
     return f"""
         {context}
 {8 * " "}

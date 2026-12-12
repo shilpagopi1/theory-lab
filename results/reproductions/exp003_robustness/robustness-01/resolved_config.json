@@ -1,0 +1,73 @@
+{
+  "experiment_id": "exp003_robustness",
+  "train_data": "data/train.json",
+  "test_data": "data/test.json",
+  "theory": "theories/coin_waiting_time.json",
+  "solver_prompt": "json_v2",
+  "model": {
+    "identifier": "Qwen/Qwen3-4B-MLX-4bit",
+    "revision": "52a5ab34fa604bc8af6d3ce0cac0cab10b7eb495",
+    "context_window": 32768,
+    "enable_thinking": true,
+    "sampling": {
+      "temp": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.0
+    }
+  },
+  "evaluation": {
+    "max_tokens": 8192,
+    "conditions": {
+      "baseline": 4,
+      "induced": 4,
+      "oracle_formula": 4,
+      "oracle_prose": 4,
+      "oracle_python": 4,
+      "few_shot_matched": 4,
+      "few_shot_full": 4
+    }
+  },
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "few_shot": {
+    "observations": "data/induction_prompt_train.json"
+  },
+  "analysis": {
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 314159
+  },
+  "conditions": [
+    "baseline",
+    "induced",
+    "oracle_formula",
+    "oracle_prose",
+    "oracle_python",
+    "few_shot_matched",
+    "few_shot_full"
+  ],
+  "selected_seeds": [
+    42,
+    123,
+    456
+  ],
+  "limit": null,
+  "file_sha256": {
+    "data/train.json": "cbe611be418d64d1706fd0df474163f080e41e1c5da529645c4ae37d8e53d302",
+    "data/test.json": "92cef0d737fe75de0f284a42184407e3c357c00d921931cee6fee743660107af",
+    "theories/coin_waiting_time.json": "93d3729dd94060b43fffc25e67cf4c00f666703bb2e80643a1310167d4f4b6ff",
+    "data/induction_prompt_train.json": "54dfa0e1f5f071999e423df5b93e29ac62f49c26806fc53dc97f0b9338fb6f78"
+  },
+  "seed_schedule": "sha256_uint32_v1",
+  "record_format": 1,
+  "theory_sha256": {
+    "baseline": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "induced": "7b280bd9ba29e5b107454a83e051f443b65ba13589b9ad69ab6dab6b49f208dd",
+    "oracle_formula": "a000ad6ea63d430473b06fc4d12b233ca0ada0e1e74eab7864c11e2dd1c77ceb",
+    "oracle_prose": "d21ee1d7b99ff013b11ef8e8cc2d489f2f1cd1be48d9c4b6dd8110761589d568",
+    "oracle_python": "3fd8029090bcb976dc6a55314568399fa0ef650b977ab3cec7547ca8a5e9370b"
+  }
+}

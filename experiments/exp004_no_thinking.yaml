@@ -1,0 +1,23 @@
+experiment_id: exp004_no_thinking
+train_data: ../data/train.json
+test_data: ../data/test.json
+theory: ../theories/coin_waiting_time.json
+solver_prompt: json_v2
+model:
+  identifier: Qwen/Qwen3-4B-MLX-4bit
+  revision: 52a5ab34fa604bc8af6d3ce0cac0cab10b7eb495
+  context_window: 32768
+  enable_thinking: false
+  sampling:
+    temp: 0.6
+    top_p: 0.95
+    top_k: 20
+    min_p: 0.0
+evaluation:
+  max_tokens: 8192
+  conditions:
+    baseline: 4
+    induced: 4
+    oracle_formula: 4
+    oracle_prose: 4
+    oracle_python: 4

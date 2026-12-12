@@ -1,0 +1,7 @@
+first,second,seeds,num_seeds,num_problems,accuracy_difference,both_correct,first_only_correct,second_only_correct,neither_correct,thinking_tokens_difference,jointly_correct_thinking_tokens_difference,amortized_latency_difference,mcnemar_exact_p,mcnemar_holm_p
+induced,baseline,"42,123,456",3,30,0.5555555555555556,0,50,0,40,-2065.222222222222,,-8.926041212511741,,
+oracle_formula,baseline,"42,123,456",3,30,0.7888888888888889,0,71,0,19,-4821.377777777778,,-28.60879641896754,,
+oracle_python,oracle_formula,"42,123,456",3,30,0.04444444444444444,65,10,6,9,-333.14444444444445,-271.75384615384615,-2.1402623083326033,,
+oracle_python,oracle_prose,"42,123,456",3,30,0.6333333333333333,15,60,3,12,-3266,-568.9333333333333,-25.358261309677296,,
+oracle_python,few_shot_matched,"42,123,456",3,30,0.8222222222222222,1,74,0,15,-5103.166666666667,-4980,-31.39517729676736,,
+oracle_python,few_shot_full,"42,123,456",3,30,0.8222222222222222,1,74,0,15,-5120,-4302,-31.803510280978582,,

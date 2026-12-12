@@ -7,7 +7,17 @@ from pathlib import Path
 def expected_tosses(pattern: str) -> int:
     if not isinstance(pattern, str) or not pattern or set(pattern) - {"H", "T"}:
         raise ValueError(f"Invalid coin pattern: {pattern!r}")
-    return sum(2**k for k in range(1, len(pattern) + 1) if pattern[:k] == pattern[-k:])
+    return sum(2**k for k in matching_lengths(pattern))
+
+
+def matching_lengths(pattern):
+    return [k for k in range(1, len(pattern) + 1) if pattern[:k] == pattern[-k:]]
+
+
+def induced_prediction(pattern):
+    """Evaluate the manually compressed longest-overlap rule."""
+    lengths = matching_lengths(pattern)
+    return 2**len(pattern) + (2**lengths[-2] if len(lengths) > 1 else 0)
 
 
 def load_dataset(path):

@@ -1,0 +1,13 @@
+# Experiment 003 implementation report
+
+The Experiment 003 configuration pins the revision from the active Experiment 002 reproduction, `52a5ab34fa604bc8af6d3ce0cac0cab10b7eb495`. It reuses the original structured prompt builder, the frozen theories, the curated observations, and the ordered held-out set. The notebook has an explicit evaluation toggle and separate saved-result analysis cells.
+
+The matched few-shot control searches all nonempty subsets of the ten observations in their original order. It minimizes total absolute difference from the Python-oracle token counts across the full set of 30 formatted test prompts. The search uses tokenizer lengths and no test answers or solver outcomes. Token matching also uses all 30 prompts when a smoke test limits generation to a shorter prefix. The full dataset is used for both deterministic rule scores even in smoke runs.
+
+Each batch seeds MLX with the first 32 bits of SHA-256 over the experiment seed and original zero-based batch index. Corresponding batches use the same derived seed across conditions. The checkpoint identity binds the ordered prompts, dataset, generation settings, package versions, model revision and seed. A resumed run verifies the original batch index, seed and pattern composition.
+
+Source inspection of the installed MLX-LM 0.32.2 confirmed that batched sampling invokes the configured categorical sampler and that its compiled function registers MLX random state. The optional seed check runs identical batches twice with one seed and once with another. Actual batch repeatability was left unverified because validation was limited to model-free execution while Experiment 002 was running. The installed batch response exposes returned token IDs but does not expose the generator's internal per-sequence stop reasons. The runner records that limitation through the exhaustion method field and preserves the decoded-text token metric separately.
+
+Analysis lists partial or missing condition runs in the per-seed table. Cross-seed summaries and paired inference use complete runs over the selected test prefix. The paired bootstrap resamples each problem once per draw after averaging that problem's differences across seeds. Paired correctness counts describe the observed problem–seed pairs, while the bootstrap sample size is the number of distinct problems. The induced-rule report evaluates the frozen longest-overlap rule and separately records correct model answers on cases where the rule's numerical prediction was wrong.
+
+No actual MLX inference was launched. Notebook and artifact checks used mocked batches and saved results.

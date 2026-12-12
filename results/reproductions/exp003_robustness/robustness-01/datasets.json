@@ -1,0 +1,166 @@
+{
+  "observations": [
+    {
+      "pattern": "H",
+      "answer": 2
+    },
+    {
+      "pattern": "HH",
+      "answer": 6
+    },
+    {
+      "pattern": "HT",
+      "answer": 4
+    },
+    {
+      "pattern": "HHH",
+      "answer": 14
+    },
+    {
+      "pattern": "HHT",
+      "answer": 8
+    },
+    {
+      "pattern": "HTH",
+      "answer": 10
+    },
+    {
+      "pattern": "HHHH",
+      "answer": 30
+    },
+    {
+      "pattern": "HHHT",
+      "answer": 16
+    },
+    {
+      "pattern": "HTHT",
+      "answer": 20
+    },
+    {
+      "pattern": "HTTH",
+      "answer": 18
+    }
+  ],
+  "test": [
+    {
+      "pattern": "HTHHTHHTHTTH",
+      "answer": 4098
+    },
+    {
+      "pattern": "TTHTTHHHH",
+      "answer": 512
+    },
+    {
+      "pattern": "TTHTTHH",
+      "answer": 128
+    },
+    {
+      "pattern": "HTTTTTHTTHTH",
+      "answer": 4098
+    },
+    {
+      "pattern": "HHHTTTHTTHT",
+      "answer": 2048
+    },
+    {
+      "pattern": "TTTTTTHTTH",
+      "answer": 1024
+    },
+    {
+      "pattern": "TTHTHHHTHH",
+      "answer": 1024
+    },
+    {
+      "pattern": "HHTHHTHTTT",
+      "answer": 1024
+    },
+    {
+      "pattern": "HTTTTHTTHHHT",
+      "answer": 4100
+    },
+    {
+      "pattern": "THTTHHTTT",
+      "answer": 514
+    },
+    {
+      "pattern": "HTHTTTHHHTTT",
+      "answer": 4096
+    },
+    {
+      "pattern": "HTTTTTHTHHTT",
+      "answer": 4104
+    },
+    {
+      "pattern": "TTHHTHTHTTHH",
+      "answer": 4112
+    },
+    {
+      "pattern": "HHHTTHHTHHTT",
+      "answer": 4096
+    },
+    {
+      "pattern": "HTTTHTHHH",
+      "answer": 514
+    },
+    {
+      "pattern": "HHTTHHHHHTHT",
+      "answer": 4096
+    },
+    {
+      "pattern": "THTTHTHHHHH",
+      "answer": 2048
+    },
+    {
+      "pattern": "HHTHHTHH",
+      "answer": 294
+    },
+    {
+      "pattern": "HHHTHTHH",
+      "answer": 262
+    },
+    {
+      "pattern": "THHHTTTTT",
+      "answer": 514
+    },
+    {
+      "pattern": "TTHHHTTTTT",
+      "answer": 1030
+    },
+    {
+      "pattern": "TTTHHTHHHT",
+      "answer": 1026
+    },
+    {
+      "pattern": "HHHHHTHHTHTT",
+      "answer": 4096
+    },
+    {
+      "pattern": "HHTTHTTHHHTT",
+      "answer": 4112
+    },
+    {
+      "pattern": "TTTTHHT",
+      "answer": 130
+    },
+    {
+      "pattern": "HHTHHHHTHTHT",
+      "answer": 4096
+    },
+    {
+      "pattern": "THHTTTTTHH",
+      "answer": 1032
+    },
+    {
+      "pattern": "HTTTHHHHTHHT",
+      "answer": 4100
+    },
+    {
+      "pattern": "HTHHTTTHTHTT",
+      "answer": 4096
+    },
+    {
+      "pattern": "HTTHTHHTHHHT",
+      "answer": 4100
+    }
+  ]
+}

@@ -34,15 +34,20 @@ help:
 	@echo "make clean     - Remove Conda environment"
 	@echo "make induction|evaluation|analysis CONFIG=... RUN_ID=... RUN_ARGS=..."
 	@echo "make smoke CONFIG=... RUN_ID=... - Run one actual MLX solver example"
+	@echo "make failure-analysis CONFIG=... RUN_ID=... - Inspect saved failures"
+	@echo "make seed-check CONFIG=experiments/exp003_robustness.yaml - Verify MLX batch sampling"
 
 
 CONFIG ?= experiments/exp001_initial.yaml
 RUN_ID ?= local
 RUN_ARGS ?=
 
-.PHONY: induction evaluation analysis smoke
-induction evaluation analysis:
+.PHONY: induction evaluation analysis failure-analysis seed-check smoke
+induction evaluation analysis failure-analysis:
 	$(PYTHON) -m theory_lab.runner $@ "$(CONFIG)" $(if $(filter --historical,$(RUN_ARGS)),,--run-id "$(RUN_ID)") $(RUN_ARGS)
 
 smoke:
-	$(PYTHON) -m theory_lab.runner evaluation "$(CONFIG)" --run-id "$(RUN_ID)-smoke" --condition baseline --limit 1
+	$(PYTHON) -m theory_lab.runner evaluation "$(CONFIG)" --run-id "$(RUN_ID)-smoke" --condition baseline --limit 1 $(RUN_ARGS)
+
+seed-check:
+	$(PYTHON) -m theory_lab.runner seed-check "$(CONFIG)" $(RUN_ARGS)

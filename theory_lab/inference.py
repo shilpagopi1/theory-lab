@@ -130,6 +130,21 @@ def inference(
     }
 
 
+def format_solver_input(prompt, tokenizer, enable_thinking=True):
+    return tokenizer.apply_chat_template(
+        [{"role": "user", "content": prompt}],
+        tokenize=True,
+        add_generation_prompt=True,
+        enable_thinking=enable_thinking,
+    )
+
+
+def seed_mlx(seed):
+    import mlx.core as mx
+
+    mx.random.seed(seed)
+
+
 def batch_inference(
     prompts: Sequence[str],
     model: object,
@@ -140,20 +155,15 @@ def batch_inference(
     context_window: int = MAX_CONTEXT_TOKENS,
     enable_thinking: bool = True,
     batch_generate_fn: BatchGenerator | None = None,
+    decoding_seed: int | None = None,
+    seed_fn=seed_mlx,
 ) -> list[dict[str, Any]]:
     """Generate responses for a batch of prompts and report batch timings."""
     if not prompts:
         return []
 
-    formatted_prompts = [
-        tokenizer.apply_chat_template(
-            [{"role": "user", "content": prompt}],
-            tokenize=True,
-            add_generation_prompt=True,
-            enable_thinking=enable_thinking,
-        )
-        for prompt in prompts
-    ]
+    formatted_prompts = [format_solver_input(prompt, tokenizer, enable_thinking)
+                         for prompt in prompts]
     generate = batch_generate_fn or _batch_generator()
     start = perf_counter()
     input_tokens = [len(prompt) for prompt in formatted_prompts]
@@ -162,6 +172,14 @@ def batch_inference(
         max(input_tokens),
         context_window,
     )
+    options = {}
+    if decoding_seed is not None:
+        seed_fn(decoding_seed)
+        if batch_generate_fn is None:
+            from inspect import signature
+
+            if "return_token_ids" in signature(generate).parameters:
+                options["return_token_ids"] = True
     output = generate(
         model,
         tokenizer,
@@ -169,6 +187,7 @@ def batch_inference(
         max_tokens=token_budget,
         sampler=sampler,
         verbose=False,
+        **options,
     )
     elapsed = perf_counter() - start
 
@@ -178,7 +197,7 @@ def batch_inference(
             f"for {len(prompts)} prompts"
         )
 
-    return [
+    results = [
         {
             "response": response,
             "input_tokens": token_count,
@@ -188,6 +207,44 @@ def batch_inference(
         }
         for token_count, response in zip(input_tokens, output.texts)
     ]
+
+    if decoding_seed is not None:
+        token_ids = getattr(output, "token_ids", None)
+        reasons = getattr(output, "finish_reasons", None)
+        for index, result in enumerate(results):
+            finish_reason = reasons[index] if reasons is not None else None
+            token_count = len(token_ids[index]) if token_ids is not None else None
+            result.update(
+                finish_reason=finish_reason,
+                generation_budget=token_budget,
+                generated_token_ids_count=token_count,
+                budget_exhausted=(finish_reason == "length" if finish_reason is not None
+                                  else (token_count if token_count is not None
+                                        else result["tokens"]) >= token_budget),
+                budget_exhaustion_method=("finish_reason" if finish_reason is not None
+                                          else "returned_token_ids_proxy" if token_count is not None
+                                          else "retokenized_output_proxy"),
+            )
+    return results
+
+
+def check_batch_seed(backend, seeds, *, max_tokens=64):
+    """Check repeatability and seed sensitivity on identical batch inputs."""
+    first, second = seeds
+    prompts = [build_solver_prompt(pattern) for pattern in ("HTHT", "HHHT")]
+    outputs = [
+        [row["response"] for row in batch_inference(
+            prompts, *backend, max_tokens=max_tokens, decoding_seed=seed
+        )]
+        for seed in (first, first, second)
+    ]
+    return {
+        "seeds": [first, first, second],
+        "batch_size": len(prompts),
+        "max_tokens": max_tokens,
+        "same_seed_reproduced": outputs[0] == outputs[1],
+        "different_seed_changed_response": outputs[0] != outputs[2],
+    }
 
 
 def load_backend(settings, revision=None):
